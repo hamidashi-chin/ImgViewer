@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="styles.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ImgViewer</title>
+    <script type="module" src="/main.js" defer></script>
+  </head>
+
+  <body>
+    <div id="stage">
+      <img id="image" alt="" draggable="false" />
+
+      <!-- フォルダ未選択時の案内 -->
+      <div id="welcome">
+        <div class="welcome-inner">
+          <h1>ImgViewer</h1>
+          <p>画像かフォルダをここにドラッグ＆ドロップ</p>
+          <p class="muted">または <kbd>O</kbd> でフォルダを開く</p>
+        </div>
+      </div>
+
+      <!-- 一時的に出る情報表示（ファイル名・枚数・倍率など） -->
+      <div id="toast"></div>
+
+      <!-- D&D 中のハイライト -->
+      <div id="drop-overlay"></div>
+    </div>
+  </body>
+</html>

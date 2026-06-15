@@ -1,0 +1,129 @@
+:root {
+  --bg: #1b1b1d;
+  --fg: #e8e8e8;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Segoe UI",
+    sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: default;
+}
+
+#stage {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+#image {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform-origin: center center;
+  /* JS が transform を組み立てるので初期は中央 */
+  transform: translate(-50%, -50%);
+  /* ピクセルの拡大時にくっきりさせすぎないバランス */
+  image-rendering: auto;
+  -webkit-user-drag: none;
+  display: none;
+  will-change: transform;
+}
+
+#image.loaded {
+  display: block;
+}
+
+#image.dragging {
+  cursor: grabbing;
+}
+
+/* ようこそ画面 */
+#welcome {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #9aa0a6;
+}
+
+#welcome.hidden {
+  display: none;
+}
+
+.welcome-inner h1 {
+  font-size: 2.4rem;
+  font-weight: 600;
+  margin-bottom: 0.6rem;
+  color: #cdd1d6;
+}
+
+.welcome-inner p {
+  font-size: 1rem;
+  margin-top: 0.3rem;
+}
+
+.welcome-inner .muted {
+  font-size: 0.85rem;
+  color: #6b7077;
+}
+
+kbd {
+  background: #33343a;
+  border-radius: 4px;
+  padding: 1px 7px;
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 0.8rem;
+  color: #dfe2e6;
+}
+
+/* トースト（情報表示） */
+#toast {
+  position: absolute;
+  left: 50%;
+  bottom: 28px;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.72);
+  color: #fff;
+  padding: 7px 14px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  backdrop-filter: blur(6px);
+}
+
+#toast.show {
+  opacity: 1;
+}
+
+/* ドロップ中のハイライト枠 */
+#drop-overlay {
+  position: absolute;
+  inset: 0;
+  border: 3px dashed transparent;
+  pointer-events: none;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+#drop-overlay.active {
+  border-color: #4c8dff;
+  background: rgba(76, 141, 255, 0.12);
+}
